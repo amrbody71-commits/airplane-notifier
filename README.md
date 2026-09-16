@@ -1,5 +1,7 @@
 # Airplane Notifier
 
+![An airplane towing a STANDUP 09:30 banner, and a character walking in to ask whether you have drunk water](docs/hero.png)
+
 A Windows tray app that flies an airplane across your screen before a meeting,
 and walks a character in from the corner to ask whether you've eaten or had water.
 
