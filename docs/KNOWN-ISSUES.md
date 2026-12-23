@@ -49,11 +49,12 @@ R30 says "a meeting overlay always wins", but `_drain_meetings` returns early
 whenever any overlay is active, including a nudge. A meeting alert can wait up
 to ~7.6 s behind a character. Priority is currently reversed.
 
-### P2 · Everything renders on the primary monitor only
-`TransparentFullScreenWindow._screen_geometry` always uses
-`QApplication.primaryScreen()`, which can also return `None` (all monitors off,
-RDP disconnect) and is unguarded. Acceptable for v1 per the plan, but it is now
-an undocumented decision with no test.
+### P2 · Everything renders on the primary monitor only (fixed)
+The plane now spans every connected monitor. `TransparentFullScreenWindow._screen_geometry`
+uses the primary screen's `virtualGeometry`, positions the window at that rectangle because
+a monitor to the left gives a negative x, and falls back to a fixed size when no display is
+attached. A spanning window is shown at its explicit geometry, since `showFullScreen()`
+snaps to one monitor.
 
 ### P2 · Threading has no test coverage
 Mutation-proven: reverting the worker thread to a blocking main-thread call, and
